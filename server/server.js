@@ -1,17 +1,12 @@
-const dotenv = require('dotenv')
-const app = require('./src/app');
-const connectDB = require('./src/db/db');
+const dotenv = require("dotenv");
+dotenv.config();
 
+const app = require("./src/app");
+const connectDB = require("./src/db/db");
 
+connectDB();
 
-// load .env variables
-dotenv.config()
-
-// connect to MongoDB
-connectDB()
-
-
-app.listen(3000, ()=>{
-    console.log("server is running on port 3000");
-    
-})
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`server is running on port ${PORT}`);
+});

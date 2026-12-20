@@ -6,20 +6,20 @@ const noteRoutes = require("./routes/note.routes");
 
 const app = express();
 
+app.set("trust proxy", 1);
+
 // middleware
 app.use(
   cors({
-    origin: "http://localhost:5173", // Your Vite React frontend URL
-    credentials: true, // Allow cookies to be sent across origins
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    credentials: true,
   }),
 );
 
 app.use(express.json());
-app.use(cookieParser()); // Reads cookies into req.cookies
+app.use(cookieParser());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/notes", noteRoutes);
-
-app.set("trust proxy", 1);
 
 module.exports = app;
