@@ -96,13 +96,13 @@ async function loginUser(req, res) {
 
 // POST /api/auth/logout
 function logoutUser(req, res) {
-  const isProd = process.env.NODE_ENV === "production";
-  res.clearCookie("token", {
+  const isProd = process.env.NODE_ENV === 'production';
+  res.clearCookie('token', {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? "none" : "lax",
+    sameSite: isProd ? 'none' : 'lax',
   });
-  res.status(200).json({ message: "Logged out successfully" });
+  res.status(200).json({ message: 'Logged out successfully' });
 }
 
 // GET /api/auth/me
